@@ -1,0 +1,958 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Parisienne&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Portfolio</title>
+    <style>
+      .container {
+        color: #0a1a44;
+      }
+      .main {
+        background-color: white;
+        color: #0a1a44;
+        overflow: hidden;
+      }
+
+      .dark {
+        background-color: #0b0f19;
+        color: white;
+      }
+      .main.dark .hero {
+        background: url("./bgrnd6.png") center / cover no-repeat;
+      }
+      .main.dark a {
+        color: #e5e7eb;
+      }
+
+      .head {
+        position: sticky;
+        top: 0px;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        background-color: rgb(4, 12, 85);
+        color: white;
+        padding: 5px;
+        z-index: 1000;
+        width: 100%;
+      }
+
+      #heading {
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      #nav {
+        display: flex;
+        list-style-type: none;
+      }
+      a {
+        display: inline-block;
+        padding: 10px;
+        text-decoration: none;
+        font-family: serif;
+        cursor: pointer;
+        color: inherit;
+      }
+      a:hover {
+        transform: scale(1.05);
+      }
+      #menu-toggle {
+        display: none;
+      }
+      #menu-btn {
+        display: none;
+        color: inherit;
+      }
+      main {
+        background-color: white;
+      }
+      /* ====hero section==== */
+      .hero {
+        min-height: 90vh;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        overflow: hidden;
+        flex-wrap: wrap;
+        background: url("./bgrnd7.png") center / cover no-repeat;
+        animation: zoomBg 6s infinite alternate;
+        width: 100%;
+      }
+      @keyframes zoomBg {
+        0% {
+          transform: scale(1);
+        }
+        100% {
+          transform: scale(1.07);
+        }
+      }
+
+      .hero-text {
+        max-width: 500px;
+      }
+
+      .hero-text h1 {
+        font-family: "Parisienne", cursive;
+        font-size: 40px;
+      }
+
+      .hero-text p {
+        font-family: "dancing script";
+        margin: 20px 0;
+        font-size: 20px;
+        font-weight: 200;
+      }
+
+      .hero-buttons button {
+        padding: 10px 20px;
+        margin-right: 10px;
+        border: none;
+        cursor: pointer;
+        background: #0a1a44;
+        color: #fff;
+        border-radius: 5px;
+        margin-bottom: 10px;
+      }
+
+      .hero-buttons button:hover {
+        background: #1c2f7a;
+      }
+
+      .hero-image img {
+        width: 300px;
+        max-width: 100%;
+
+        border-radius: 100%;
+      }
+      /* about section */
+      .about h2 {
+        font-family: "Parisienne", cursive;
+        text-align: center;
+        margin-bottom: 30px;
+      }
+
+      .about-text {
+        max-width: 500px;
+        color: #444;
+        font-family: cursive;
+        font-size: large;
+      }
+
+      section {
+        scroll-margin-top: 90px;
+        height: 100vh;
+      }
+      /* section {
+        scroll-margin-top: 90px;
+        padding: 40px 0;
+      } */
+
+      .row {
+        display: flex;
+        justify-content: space-evenly;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      #pro2 {
+        height: 60vh;
+        width: auto;
+
+        border: 1px solid grey;
+        border-radius: 30px;
+      }
+      #pro2:hover {
+        scale: 1.08;
+      }
+      .social-icons a {
+        color: #0a1a44;
+        font-size: 28px;
+        margin-right: 15px;
+      }
+      #heading {
+        padding: 0px;
+        margin: 0px;
+      }
+      .heading {
+        display: block;
+      }
+      .about-content {
+        font-family: "Dancing Script", cursive;
+        font-size: 20px;
+        font-weight: 200;
+      }
+
+      .skills {
+      }
+
+      .skill-heading {
+        text-align: center;
+        font-family: "Parisienne", cursive;
+      }
+
+      .skill-grid-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        max-width: 1100px;
+        margin: 10px auto 0;
+        align-items: start;
+      }
+
+      /* EDUCATION */
+      .education h3,
+      .skills-section h3 {
+        margin-bottom: 20px;
+        color: inherit;
+        font-family: "Parisienne", cursive;
+      }
+
+      .edu-card {
+        background: rgb(15, 14, 14);
+        color: white;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        transition: 0.3s;
+      }
+
+      .edu-card:hover {
+        transform: translateY(-4px);
+      }
+
+      .edu-card h4 {
+        font-size: 16px;
+      }
+
+      .edu-card p {
+        font-size: 14px;
+        color: #555;
+      }
+
+      .edu-card span {
+        font-size: 12px;
+        color: #888;
+      }
+
+      /* SKILLS GRID */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .skill-card {
+        background: inherit;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        overflow: hidden;
+      }
+
+      .skill-card img {
+        width: 50px;
+        margin-bottom: 8px;
+      }
+
+      .skill-card p {
+        font-size: 14px;
+        margin-bottom: 8px;
+      }
+
+      /* PROGRESS BAR */
+      .progress {
+        height: 6px;
+        background: #e5e7eb;
+        border-radius: 6px;
+        overflow: hidden;
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+
+      .progress span {
+        display: block;
+        height: 100%;
+        background: #2563eb;
+        width: 0;
+        transition: width 0.6s ease;
+      }
+
+      /* SHOW ON HOVER */
+      .skill-card:hover .progress {
+        opacity: 1;
+      }
+
+      .skill-card:hover .progress span {
+        width: inherit;
+      }
+      .educard-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 50px;
+        column-gap: 30px;
+        margin-top: 30px;
+      }
+
+      /* project section */
+      .project-container {
+        text-align: center;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 30px;
+        min-height: auto;
+        padding: 10px;
+      }
+      .project-heading {
+        font-family: "Parisienne", cursive;
+        text-align: center;
+        margin-bottom: 30px;
+      }
+      .project-image {
+        position: relative;
+      }
+      .image-btn {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        gap: 12px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .image-btn button {
+        padding: 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        color: orange;
+      }
+      .project-image img {
+        height: 180px;
+        width: 100%;
+        object-fit: cover;
+        border: 1px solid;
+        border-radius: 20px;
+      }
+      .project-image:hover {
+        scale: 1.05;
+      }
+      .project-image:hover .image-btn {
+        opacity: 1;
+      }
+      /* ===== contact section====*/
+      .contact-heading {
+        padding-top: 10px;
+        font-family: "Parisienne", cursive;
+        text-align: center;
+        margin-bottom: 30px;
+
+        margin-bottom: 0px;
+      }
+      .contact-content {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+      }
+      .field input {
+        border-radius: 5px;
+        padding: 5px;
+        width: 40vw;
+      }
+      #contact-form {
+        position: relative;
+        padding-top: 10%;
+        padding-bottom: 20%;
+        padding: 3%;
+        background-color: rgb(221, 228, 225);
+        border-radius: 5px;
+      }
+      .field {
+        padding: 2%;
+        position: relative;
+      }
+
+      .field i {
+        position: absolute;
+        top: 30%;
+        right: 3%;
+      }
+      .message {
+        position: relative;
+      }
+      .message textarea {
+        margin-top: 2%;
+        text-align: left;
+        border-radius: 5px;
+        padding: 5%;
+        padding-right: 66%;
+        margin-right: 5%;
+        margin-left: 2%;
+        border: 2px solid;
+      }
+      .message i {
+        position: absolute;
+        top: 30%;
+        right: 3%;
+      }
+      #form-btn {
+        position: absolute;
+        background-color: #092fc7;
+        color: white;
+        right: 5%;
+        bottom: 2%;
+        cursor: pointer;
+        padding: 5px;
+        border-radius: 5px;
+      }
+      #form-btn:hover {
+        transform: scale(1.02);
+        background-color: aliceblue;
+        color: blue;
+      }
+
+      .footer {
+        width: 100%;
+        height: auto;
+        background-color: #03133b;
+        color: white;
+      }
+      .footer-container {
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        height: auto;
+      }
+
+      @media (max-width: 760px) {
+        #menu-btn {
+          display: block;
+        }
+
+        #nav {
+          display: none;
+          flex-direction: column;
+        }
+        #nav a {
+          padding: 5px;
+        }
+        #menu-toggle:checked ~ #nav {
+          display: flex;
+        }
+
+        .about-details {
+          margin-left: 0%;
+        }
+
+        /*new section*/
+        section {
+          height: auto;
+          padding: 40px 10px;
+        }
+
+        .skill-grid-container {
+          grid-template-columns: 1fr;
+        }
+
+        /* ===== Skills =====*/
+        .container-skill {
+          flex-direction: column;
+          height: auto;
+          gap: 30px;
+        }
+
+        #skillsContainer {
+          width: 100%;
+          height: auto;
+          margin-bottom: 0;
+          padding: 20px;
+        }
+
+        .bar {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 15px;
+        }
+
+        .skill-caption {
+          width: 100%;
+          text-align: center;
+        }
+
+        .skill-caption h5 {
+          margin: 0;
+        }
+
+        /* ===== Projects ===== */
+        .project-container {
+          grid-template-columns: 1fr;
+          height: auto;
+        }
+
+        .project-image img {
+          height: auto;
+        }
+
+        /* ===== Contact ===== */
+        .contact-content {
+          flex-direction: column;
+          gap: 20px;
+        }
+
+        #contact-form {
+          width: 100%;
+          margin-left: 10px;
+          margin-right: 10px;
+        }
+
+        .field input {
+          width: 99%;
+        }
+
+        .message textarea {
+          width: 26%;
+        }
+
+        #form-btn {
+          position: static;
+          margin-top: 10px;
+        }
+
+        .footer-container {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+
+        .footer .box {
+          order: 1;
+          margin-bottom: 20px;
+        }
+
+        .footer .quicklink-box {
+          order: 2;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="head">
+        <button id="theme-toggle"><i class="fa-solid fa-moon"></i></button>
+        <div class="heading">
+          <h6 id="heading">Jamsheena K</h6>
+          <h6 id="heading">9895591189</h6>
+          <h6 id="heading">jamsheenalezin8@gmail.com</h6>
+        </div>
+        <input type="checkbox" id="menu-toggle" />
+        <label for="menu-toggle" id="menu-btn">☰</label>
+        <ul id="nav">
+          <li><a href="#home">HOME</a></li>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#skills">SKILLS</a></li>
+          <li><a href="#work">PROJECTS</a></li>
+          <li><a href="#contact">CONTACT</a></li>
+        </ul>
+      </header>
+      <main class="main" id="main">
+        <!--- Hero Section  -->
+        <section class="hero" id="home">
+          <div class="hero-image">
+            <img src="profile1.png" alt="Profile Image" />
+          </div>
+          <div class="hero-text">
+            <h1>Hello, I’m a Web Developer</h1>
+            <p>
+              I design and build clean, responsive websites using HTML, CSS,
+              Flexbox, and modern web tools.
+            </p>
+            <div class="hero-buttons" style="font-family: sans-serif">
+              <button>Hire Me</button>
+              <button>Download CV</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== About Section ===== -->
+
+        <section class="about" id="about">
+          <h2 class="headin2">About <span>Me</span></h2>
+
+          <div class="row">
+            <div class="image">
+              <img id="pro2" src="profile2.jpeg" alt="" />
+            </div>
+            <div class="about-content">
+              <h3>I'm Jamsheena</h3>
+              <span class="tag">Full Stack Developer</span>
+
+              <p>
+                I am a Full-Stack developer based in Kerala, India. I am a<br />
+                mathematic graduate from Calicut university. I am very
+                passionate<br />
+                about improving my coding skills & developing applications &<br />
+                websites. I build WebApps and Websites using MERN Stack.
+                Working<br />
+                for myself to improve my skills. Love to build Full-Stack
+                clones.<br />
+              </p>
+
+              <div class="box-container">
+                <div class="box">
+                  <p><span> email : </span> jamsheenalezin8@gmail.com</p>
+                  <p><span> place : </span> Kerala,India,673638</p>
+                </div>
+              </div>
+
+              <div class="social-icons">
+                <a
+                  href="https://www.linkedin.com/in/jamsheena-kalliyil-55b772332/"
+                  ><i class="fa-brands fa-linkedin"></i
+                ></a>
+                <a href="https://github.com/JamsheenaKalliyil"
+                  ><i class="fa-brands fa-github"></i
+                ></a>
+                <!-- <a href="#"><i class="fa-brands fa-twitter"></i></a> -->
+                <a href="https://wa.me/919895591189"
+                  ><i class="fa-brands fa-whatsapp"></i
+                ></a>
+                <a href="https://www.facebook.com/jamsheenalezin.kalliyil"
+                  ><i class="fa-brands fa-facebook"></i
+                ></a>
+                <a href="https://www.instagram.com/jamsheenalezin/"
+                  ><i class="fa-brands fa-instagram"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="skills" id="skills">
+          <h2 class="skill-heading" style="margin-bottom: 0px">
+            <i class="fas fa-laptop-code"></i> Skills & <span>Education</span>
+          </h2>
+
+          <div class="skill-grid-container">
+            <!-- EDUCATION SECTION -->
+            <div class="education">
+              <h3 style="text-align: center">Education</h3>
+              <div class="educard-container">
+                <div class="edu-card">
+                  <h4>SSLC</h4>
+                  <p>Kerala State Board</p>
+                  <span>2002</span>
+                </div>
+
+                <div class="edu-card">
+                  <h4>B.Sc Mathematics</h4>
+                  <p>University of Calicut</p>
+                  <span>2007</span>
+                </div>
+
+                <div class="edu-card">
+                  <h4>B.Ed</h4>
+                  <p>University of Calicut</p>
+                  <span>2010</span>
+                </div>
+
+                <div class="edu-card">
+                  <h4>Full Stack Web Development</h4>
+                  <p>Techwingsys</p>
+                  <span>Present</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- SKILLS SECTION -->
+            <div class="skills-section">
+              <h3 style="text-align: center">Skills</h3>
+
+              <div class="skills-grid">
+                <div class="skill-card">
+                  <img src="https://skillicons.dev/icons?i=html" />
+                  <p>HTML</p>
+                  <div class="progress">
+                    <span style="width: 90%"></span>
+                  </div>
+                </div>
+
+                <div class="skill-card">
+                  <img src="https://skillicons.dev/icons?i=css" />
+                  <p>CSS</p>
+                  <div class="progress">
+                    <span style="width: 70%"></span>
+                  </div>
+                </div>
+
+                <div class="skill-card">
+                  <img src="https://skillicons.dev/icons?i=js" />
+                  <p>JavaScript</p>
+                  <div class="progress">
+                    <span style="width: 90%"></span>
+                  </div>
+                </div>
+
+                <div class="skill-card">
+                  <img src="https://skillicons.dev/icons?i=react" />
+                  <p>React</p>
+                  <div class="progress">
+                    <span style="width: 50%"></span>
+                  </div>
+                </div>
+
+                <div class="skill-card">
+                  <img src="https://skillicons.dev/icons?i=nodejs" />
+                  <p>Node.js</p>
+                  <div class="progress">
+                    <span style="width: 80%"></span>
+                  </div>
+                </div>
+
+                <div class="skill-card">
+                  <img src="https://skillicons.dev/icons?i=aws" />
+                  <p>AWS</p>
+                  <div class="progress">
+                    <span style="width: 50%"></span>
+                  </div>
+                </div>
+                <div class="skill-card">
+                  <img src="https://skillicons.dev/icons?i=git" />
+                  <p>Git</p>
+                  <div class="progress">
+                    <span style="width: 80%"></span>
+                  </div>
+                </div>
+
+                <div class="skill-card">
+                  <img src="https://skillicons.dev/icons?i=mongodb" />
+                  <p>MongoDB</p>
+                  <div class="progress">
+                    <span style="width: 90%"></span>
+                  </div>
+                </div>
+
+                <div class="skill-card">
+                  <img src="https://skillicons.dev/icons?i=express" />
+                  <p>Express.js</p>
+                  <div class="progress">
+                    <span style="width: 80%"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!--===project section===-->
+        <section class="work" id="work">
+          <h2 class="project-heading">
+            <i class="fas fa-laptop-code"></i> Projects
+          </h2>
+
+          <div class="project-container">
+            <div class="project-image">
+              <img src="ecommerce.png" alt="" />
+              <div class="image-btn">
+                <button class="view-btn">View</button>
+                <button class="code-btn">Code</button>
+              </div>
+              <h3>Ecommerce Website</h3>
+            </div>
+            <div class="project-image">
+              <img src="react.png" alt="" />
+              <div class="image-btn">
+                <button class="view-btn">View</button>
+                <button class="code-btn">Code</button>
+              </div>
+              <h3>React Project</h3>
+            </div>
+            <div class="project-image">
+              <img src="zerodha.png" alt="" />
+              <div class="image-btn">
+                <button class="view-btn">View</button>
+                <button class="code-btn">Code</button>
+              </div>
+              <h3>Clone Website</h3>
+            </div>
+            <div class="project-image">
+              <img src="school.png" alt="" />
+              <div class="image-btn">
+                <button class="view-btn">View</button>
+                <button class="code-btn">Code</button>
+              </div>
+              <h3>School Bell</h3>
+            </div>
+            <div class="project-image">
+              <img src="trave.png" alt="" />
+              <div class="image-btn">
+                <button class="view-btn">View</button>
+                <button class="code-btn">Code</button>
+              </div>
+              <h3>World Tour</h3>
+            </div>
+            <div class="project-image">
+              <img src="food.png" alt="" />
+              <div class="image-btn">
+                <button class="view-btn">View</button>
+                <button class="code-btn">Code</button>
+              </div>
+              <h3>Food Delivary</h3>
+            </div>
+          </div>
+        </section>
+        <!--===contact section==-->
+
+        <section class="contact" id="contact">
+          <h2 class="contact-heading">
+            <i class="fas fa-headset"></i> Get in <span>Touch</span>
+          </h2>
+
+          <div class="contact-container">
+            <div class="contact-content">
+              <div class="contact-image-box">
+                <img draggable="false" src="contact1.png" alt="" />
+              </div>
+              <form
+                action="mailto:jamsheenalezin8@gmail.com"
+                method="post"
+                enctype="text/plain"
+                id="contact-form"
+              >
+                <div class="form-group">
+                  <div class="field">
+                    <input
+                      type="text"
+                      name="name"
+                      placeholder="Name"
+                      required
+                    />
+                    <i class="fas fa-user"></i>
+                  </div>
+                  <div class="field">
+                    <input
+                      type="text"
+                      name="email"
+                      placeholder="Email"
+                      required
+                    />
+                    <i class="fas fa-envelope"></i>
+                  </div>
+                  <div class="field">
+                    <input type="text" name="phone" placeholder="Phone" />
+                    <i class="fas fa-phone-alt"></i>
+                  </div>
+                  <div class="message">
+                    <textarea
+                      placeholder="Message"
+                      name="message"
+                      required
+                    ></textarea>
+                    <i class="fas fa-comment-dots"></i>
+                  </div>
+                </div>
+                <div class="button-area">
+                  <button type="submit" id="form-btn">Submit</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- footer section starts -->
+        <section class="footer">
+          <div class="footer-container">
+            <div class="quicklink-box">
+              <h3 style="text-align: center">quick links</h3>
+              <a href="#home"
+                ><i class="fas fa-chevron-circle-right"></i> home</a
+              >
+              <a href="#about"
+                ><i class="fas fa-chevron-circle-right"></i> about</a
+              >
+              <a href="#skills"
+                ><i class="fas fa-chevron-circle-right"></i> skills</a
+              >
+
+              <a href="#work"
+                ><i class="fas fa-chevron-circle-right"></i> Projects</a
+              >
+
+              <h6 style="text-align: center">
+                © 2026 Jamsheena K | Full Stack Developer
+              </h6>
+            </div>
+
+            <div class="box">
+              <h3>contact info</h3>
+              <p>
+                <i class="fas fa-phone" style="margin-right: 5px"></i>+91
+                9895-591189
+              </p>
+              <p>
+                <i class="fas fa-envelope" style="margin-right: 5px"></i
+                >jasheenalezin8@gmail.com
+              </p>
+              <p>
+                <i class="fas fa-map-marked-alt" style="margin-right: 5px"></i
+                >Kerala, India-673638
+              </p>
+              <div class="share">
+                <a
+                  href="https://www.linkedin.com/in/jamsheena-kalliyil-55b772332/"
+                  class="fab fa-linkedin"
+                  aria-label="LinkedIn"
+                  target="_blank"
+                ></a>
+                <a
+                  href="https://github.com/JamsheenaKalliyil"
+                  class="fab fa-github"
+                  aria-label="GitHub"
+                  target="_blank"
+                ></a>
+
+                <a href="https://wa.me/919895591189"
+                  ><i class="fa-brands fa-whatsapp"></i
+                ></a>
+                <a href="https://www.instagram.com/jamsheenalezin/"
+                  ><i class="fa-brands fa-instagram"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- footer section ends -->
+        <a
+          href="#home"
+          aria-label="ScrollTop"
+          class="fas fa-angle-up"
+          id="scroll-top"
+        ></a>
+      </main>
+    </div>
+    <script>
+      let main = document.getElementById("main");
+
+      let togBtn = document.getElementById("theme-toggle");
+      let icon = togBtn.querySelector("i");
+      togBtn.addEventListener("click", () => {
+        main.classList.toggle("dark");
+        if (main.classList.contains("dark")) {
+          icon.classList.replace("fa-moon", "fa-sun");
+        } else {
+          icon.classList.replace("fa-sun", "fa-moon");
+        }
+      });
+    </script>
+  </body>
+</html>
